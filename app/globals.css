@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+::selection {
+  background: #ffe14d;
+  color: #181e33;
+}
+
+:focus-visible {
+  outline: 2px solid #2447ce;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Evidence-mode redlining — driven by a class on <body> so it cascades everywhere. */
+.claim {
+  transition: color 0.25s ease;
+}
+.correction {
+  display: none;
+}
+body.mode-evidence .claim {
+  color: #c93b2d;
+  text-decoration: line-through;
+  text-decoration-color: #c93b2d;
+  text-decoration-thickness: 1.5px;
+}
+body.mode-evidence .correction {
+  display: inline;
+  background: #fff3b8;
+  box-shadow: 0 0 0 2px #fff3b8;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Trace ticker marquee */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker 42s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
