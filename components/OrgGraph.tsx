@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Reveal from "./Reveal";
+import SectionHead from "./SectionHead";
 
 /**
  * A synthetic miniature of the org maps OrgApp reconstructs from
@@ -16,11 +16,11 @@ type Node = {
 type Edge = { a: number; b: number; w: number };
 
 const CLUSTERS = [
-  { color: "#FFE14D", n: 9 },  // engineering
-  { color: "#7A8CFF", n: 8 },  // research
-  { color: "#FF8B6B", n: 7 },  // operations
+  { color: "#2E7D4F", n: 9 },  // engineering
+  { color: "#2456C4", n: 8 },  // research
+  { color: "#C4442A", n: 7 },  // operations
 ];
-const CONNECTOR = "#5FD4A8";
+const CONNECTOR = "#B8860B";
 
 export default function OrgGraph() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -140,7 +140,7 @@ export default function OrgGraph() {
       ctx!.clearRect(0, 0, W, H);
       edges.forEach((e) => {
         const A = nodes[e.a], B = nodes[e.b];
-        ctx!.strokeStyle = `rgba(140,150,185,${0.1 + e.w * 0.1})`;
+        ctx!.strokeStyle = `rgba(114,111,99,${0.18 + e.w * 0.12})`;
         ctx!.lineWidth = 0.6 + e.w * 0.9;
         ctx!.beginPath(); ctx!.moveTo(A.x, A.y); ctx!.lineTo(B.x, B.y); ctx!.stroke();
       });
@@ -152,7 +152,7 @@ export default function OrgGraph() {
         if (n.connector) {
           ctx!.beginPath();
           ctx!.arc(n.x, n.y, n.r + 5, 0, Math.PI * 2);
-          ctx!.strokeStyle = "rgba(95,212,168,0.45)";
+          ctx!.strokeStyle = "rgba(184,134,11,0.5)";
           ctx!.lineWidth = 1.2;
           ctx!.stroke();
         }
@@ -224,56 +224,27 @@ export default function OrgGraph() {
   }, []);
 
   return (
-    <section id="instrument" className="bg-ink text-paper">
-      <div className="mx-auto max-w-[1060px] px-5 py-16 md:px-12 md:py-24">
-        <Reveal>
-          <div className="mb-3.5 flex flex-wrap items-baseline gap-4">
-            <span className="font-mono text-[12.5px] uppercase tracking-[0.14em] text-marker">
-              02 — The instrument
-            </span>
-            <h2 className="font-display text-[clamp(28px,4vw,44px)] leading-[1.1] tracking-[-0.01em]">
-              What a behavioral trace looks like
-            </h2>
-          </div>
-          <p className="mb-10 max-w-[62ch] font-light text-night-soft">
-            A live, synthetic miniature of the kind of map OrgApp reconstructs from
-            communication data. No org chart was consulted —{" "}
-            <strong className="font-medium text-paper">
-              structure emerges from who actually talks to whom.
-            </strong>{" "}
-            Drag a node. Watch the organization resist you.
-          </p>
-
-          <div className="relative border border-night-line bg-night">
-            <canvas
-              ref={canvasRef}
-              aria-label="Interactive network graph of a synthetic organization, where clusters emerge from simulated communication patterns"
-              className="block h-[480px] w-full cursor-grab"
-            />
-            <div className="pointer-events-none absolute left-3.5 top-3.5 flex flex-col gap-1.5">
-              <span className="font-mono text-[11.5px] tracking-[0.06em] text-night-soft">
-                SOURCE — <b className="font-medium text-marker">synthetic communication traces</b>
-              </span>
-              <span className="font-mono text-[11.5px] tracking-[0.06em] text-night-soft">
-                NODES — <b className="font-medium text-marker">{counts.nodes}</b> · EDGES —{" "}
-                <b className="font-medium text-marker">{counts.edges}</b>
-              </span>
-              <span className="font-mono text-[11.5px] tracking-[0.06em] text-night-soft">
-                DRAG A NODE TO PERTURB
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap justify-between gap-4 pt-3.5 font-mono text-xs tracking-[0.04em] text-night-soft">
-            <div className="flex flex-wrap gap-4">
-              <LegendDot color="#FFE14D" label="engineering" />
-              <LegendDot color="#7A8CFF" label="research" />
-              <LegendDot color="#FF8B6B" label="operations" />
-              <LegendDot color="#5FD4A8" label="the person who secretly connects everyone" />
-            </div>
-            <span>edge weight ∝ message volume</span>
-          </div>
-        </Reveal>
+    <section id="instrument" className="mx-auto max-w-[900px] px-5 py-14">
+      <SectionHead fig="FIG. 3 — LIVE SPECIMEN" title="An organization, drawn by its own behavior" />
+      <span className="mb-5 inline-block rotate-[-1deg] font-hand text-[22px] text-cobalt">
+        drag a node — watch it resist. no org chart consulted.
+      </span>
+      <div className="tape-card border border-line bg-white/75 p-4 shadow-card md:p-5">
+        <canvas
+          ref={canvasRef}
+          aria-label="Interactive network graph of a synthetic organization, where clusters emerge from simulated communication patterns"
+          className="block h-[420px] w-full cursor-grab"
+        />
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[11.5px] text-ink-soft">
+          <LegendDot color="#2E7D4F" label="engineering" />
+          <LegendDot color="#2456C4" label="research" />
+          <LegendDot color="#C4442A" label="operations" />
+          <LegendDot color="#B8860B" label="the hidden connector" />
+          <span className="ml-auto">{counts.nodes} NODES · {counts.edges} EDGES</span>
+        </div>
+        <p className="mt-2.5 font-mono text-[11.5px] tracking-[0.03em] text-ink-soft/80">
+          SYNTHETIC COMMUNICATION TRACES · EDGE WEIGHT ∝ MESSAGE VOLUME · THE KIND OF MAP ORGAPP RECONSTRUCTS FROM REAL DATA
+        </p>
       </div>
     </section>
   );

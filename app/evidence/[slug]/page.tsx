@@ -34,7 +34,7 @@ export default function CasePage({ params }: { params: { slug: string } }) {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-[1060px] px-5 md:px-12">
+      <main className="mx-auto max-w-[900px] px-5 md:px-12">
         {/* Case header */}
         <header className="border-b border-ink pb-10 pt-14 md:pt-20">
           <Link

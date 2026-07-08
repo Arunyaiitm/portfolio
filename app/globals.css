@@ -2,74 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light;
-}
+:root { color-scheme: light; }
 
-html {
-  scroll-behavior: smooth;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   @apply bg-paper text-ink font-body antialiased;
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.7;
+  /* the notebook: graph paper */
+  background-image:
+    linear-gradient(#E8E4D4 1px, transparent 1px),
+    linear-gradient(90deg, #E8E4D4 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-::selection {
-  background: #ffe14d;
-  color: #181e33;
-}
+::selection { background: #F5E6A8; color: #2B2A26; }
 
-:focus-visible {
-  outline: 2px solid #2447ce;
-  outline-offset: 3px;
-  border-radius: 2px;
-}
+:focus-visible { outline: 2px solid #2456C4; outline-offset: 3px; border-radius: 2px; }
 
-/* Evidence-mode redlining — driven by a class on <body> so it cascades everywhere. */
-.claim {
-  transition: color 0.25s ease;
+/* taped card — the notebook's core surface */
+.tape-card { position: relative; }
+.tape-card::before {
+  content: "";
+  position: absolute; top: -12px; left: 34px;
+  width: 92px; height: 24px;
+  background: #F5E6A8; opacity: .85;
+  transform: rotate(-3deg);
 }
-.correction {
-  display: none;
-}
+.tape-card.tape-r::before { left: auto; right: 34px; transform: rotate(2.5deg); }
+
+/* highlighter for headline keywords */
+mark.hl { background: linear-gradient(transparent 55%, #F5E6A8 55%); padding: 0 2px; color: inherit; }
+
+/* Deposition: evidence-mode redlining, notebook edition */
+.claim { transition: color 0.25s ease; }
+.correction { display: none; }
 body.mode-evidence .claim {
-  color: #c93b2d;
+  color: #C4442A;
   text-decoration: line-through;
-  text-decoration-color: #c93b2d;
+  text-decoration-color: #C4442A;
   text-decoration-thickness: 1.5px;
 }
 body.mode-evidence .correction {
   display: inline;
-  background: #fff3b8;
-  box-shadow: 0 0 0 2px #fff3b8;
+  background: #FBF3D3;
+  box-shadow: 0 0 0 2px #FBF3D3;
   font-style: italic;
   font-weight: 500;
-}
-
-/* Trace ticker marquee */
-@keyframes ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.ticker-track {
-  animation: ticker 42s linear infinite;
-}
-.ticker-track:hover {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track {
-    animation: none;
-  }
 }

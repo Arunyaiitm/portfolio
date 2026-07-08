@@ -3,14 +3,14 @@ import Reveal from "./Reveal";
 
 export function Record() {
   return (
-    <section id="record" className="mx-auto max-w-[1060px] px-5 py-16 md:px-12 md:py-24">
+    <section id="record" className="mx-auto max-w-[900px] px-5 py-16 md:px-12 md:py-24">
       <Reveal>
         <div className="mb-3.5 flex flex-wrap items-baseline gap-4">
           <span className="font-mono text-[12.5px] uppercase tracking-[0.14em] text-redline">
             03 — The record
           </span>
           <h2 className="font-display text-[clamp(28px,4vw,44px)] leading-[1.1] tracking-[-0.01em]">
-            Chronology of the accused
+            Chronology
           </h2>
         </div>
         <p className="mb-10 max-w-[62ch] font-light text-ink-soft">
@@ -42,7 +42,7 @@ export function Record() {
 
 export function OffRecord() {
   return (
-    <section id="offrecord" className="mx-auto max-w-[1060px] px-5 py-16 md:px-12 md:py-24">
+    <section id="offrecord" className="mx-auto max-w-[900px] px-5 py-16 md:px-12 md:py-24">
       <Reveal>
         <div className="mb-3.5 flex flex-wrap items-baseline gap-4">
           <span className="font-mono text-[12.5px] uppercase tracking-[0.14em] text-redline">
@@ -87,7 +87,7 @@ export function OffRecord() {
 export function Footer() {
   return (
     <footer id="contact" className="border-t border-ink pb-20 pt-16">
-      <div className="mx-auto max-w-[1060px] px-5 md:px-12">
+      <div className="mx-auto max-w-[900px] px-5 md:px-12">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div>

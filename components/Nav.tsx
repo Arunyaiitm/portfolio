@@ -3,10 +3,10 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 
 const links = [
-  ["Evidence", "#evidence"],
-  ["Instrument", "#instrument"],
-  ["Record", "#record"],
-  ["Off the record", "#offrecord"],
+  ["Analysis", "#analysis"],
+  ["Specimen", "#instrument"],
+  ["Entries", "#evidence"],
+  ["Journey", "#journey"],
   ["Contact", "#contact"],
 ];
 
@@ -30,7 +30,7 @@ export default function Nav() {
           href="#top"
           className="font-mono text-[13px] uppercase tracking-[0.08em] text-ink no-underline"
         >
-          ANANYA <b className="font-medium text-cobalt">/ EVIDENCE ON FILE</b>
+          ANANYA <b className="font-medium text-cobalt">/ FIELD NOTEBOOK № 3</b>
         </a>
         <ul className="hidden gap-6 md:flex">
           {links.map(([label, href]) => (
